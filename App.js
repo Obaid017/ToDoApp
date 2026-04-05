@@ -10,25 +10,19 @@ import {
 } from 'react-native';
 
 export default function App() {
-  // 1. State for the text user is currently typing
   const [task, setTask] = useState('');
   
-  // 2. State for the list of all tasks (an array)
   const [taskList, setTaskList] = useState([]);
 
-  // Function to add a task
   const handleAddTask = () => {
     if (task.trim().length > 0) {
-      // Add the new task to the existing list
       setTaskList([...taskList, { id: Date.now().toString(), value: task }]);
       setTask(''); // Clear the input box
       Keyboard.dismiss(); // Hide the phone keyboard
     }
   };
 
-  // Function to delete a task
   const deleteTask = (id) => {
-    // Keep only the tasks that DON'T match the ID we want to delete
     setTaskList(taskList.filter((item) => item.id !== id));
   };
 
